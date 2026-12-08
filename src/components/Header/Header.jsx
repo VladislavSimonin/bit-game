@@ -41,7 +41,7 @@ export default function Header() {
     return (
         <header>
             <Link to='/MainPage'>
-                <img className='img-logo' src={`${import.meta.env.BASE_URL}android-chrome-192x192.png`} alt='bit-game' />
+                <img className='img-logo' onClick={closeSearch} src={`${import.meta.env.BASE_URL}android-chrome-192x192.png`} alt='bit-game' />
             </Link>
 
             <nav className='nav-icons'>
