@@ -6,7 +6,7 @@ export default function GamePage() {
 
     const { id } = useParams()
     const game = gamesArray.find(item => item.id === parseInt(id, 10))
-    console.log(`${import.meta.env.BASE_URL}${game.image}`)
+
     if (!game) {
         return (
             <section className='game-page'>
