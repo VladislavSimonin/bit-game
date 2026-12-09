@@ -6,6 +6,7 @@ import AboutProject from './pages/AboutProject/AboutProject.jsx'
 import AlreadyPlayed from './pages/AlreadyPlayed/AlreadyPlayed.jsx'
 import WantToPlay from './pages/WantToPlay/WantToPlay.jsx'
 import GamePage from './pages/GamePage/GamePage.jsx'
+import GameCard from './components/GameCard/GameCard.jsx'
 
 
 export default function App() {

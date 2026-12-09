@@ -1,7 +1,7 @@
 export const gamesArray = [
     {
         id: 1,
-        title: 'Call of Duty Black Ops',
+        title: 'Call of Duty: Black Ops',
         genre: 'Shooter',
         year: 2010,
         image: `${import.meta.env.BASE_URL}images/CoDBlackOps.jpg`,

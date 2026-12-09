@@ -1,0 +1,16 @@
+.game-card {
+    display: block;
+    text-decoration: none;
+    color: rgb(240, 241, 173);
+    font-size: 1rem;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform .2s ease;
+}
+
+.game-card__cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}

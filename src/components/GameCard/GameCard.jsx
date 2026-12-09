@@ -3,10 +3,13 @@ import "./GameCard.css"
 
 export default function GameCard({ game }) {
     return (
-        <Link to={"../../data/Games"[0]} className="game-card">
+        <Link to={`/GamePage/${game.id}"`} className="game-card">
             <img 
                 className="game-card__cover"
-                src=""/>
+                src={game.image}
+                alt={game.title}
+            />
+            
         </Link>
     )
 }
