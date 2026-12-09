@@ -6,7 +6,6 @@ export default function GamePage() {
 
     const { id } = useParams()
     const game = gamesArray.find(item => item.id === parseInt(id, 10))
-
     if (!game) {
         return (
             <section className='game-page'>
