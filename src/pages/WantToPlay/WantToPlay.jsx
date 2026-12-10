@@ -1,7 +1,8 @@
-// Игры, которые пользователь хочет пройти
+import GameCard from '../../components/GameCard/GameCard'
+import { gamesArray } from '../../data/Games'
 
 export default function WantToPlay() {
     return (
-        <h3>Want To Play</h3>
+        
     )
 }

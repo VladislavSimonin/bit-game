@@ -2,7 +2,7 @@ import { useParams, Link } from 'react-router-dom'
 import { gamesArray } from '../../data/Games'
 import './GamePage.css'
 
-export default function GamePage() {
+export default function GamePage({ played, setPlayed, wishlist, setWishlist }) {
 
     const { id } = useParams()
     const game = gamesArray.find(item => item.id === parseInt(id, 10))
@@ -14,6 +14,26 @@ export default function GamePage() {
             </section>
         )
     }
+
+    const isPlayed = played.includes(game.id)
+    const isWishlisted = wishlist.includes(game.id)
+    
+    const togglePlayed = () => {
+        if (isPlayed) {
+            setPlayed(played.filter(id => id !== game.id))
+        } else {
+            setPlayed([...played, game.id])
+        }
+    }
+
+    const toggleWishlist = () => {
+        if (isWishlisted) {
+            setWishlist(wishlist.filter(id => id !== game.id))
+        } else {
+            setWishlist([...wishlist, game.id])
+        }
+    }
+
     return (
         <section className='game-page'>
             <img 
@@ -25,6 +45,16 @@ export default function GamePage() {
             <p>{game.genre}</p> 
             <p>{game.year}</p> 
             <p>{game.description}</p>
+
+            <div className='game-page__actions'>
+                <button onClick={togglePlayed}>
+                    {isPlayed ? 'Пройдено' : 'Отметить пройденной'}
+                </button>
+
+                <button onClick={toggleWishlist}>
+                    {isWishlisted ? 'В списке желаемого' : 'Хочу пройти'}
+                </button>
+            </div>
         </section>
     )
     
