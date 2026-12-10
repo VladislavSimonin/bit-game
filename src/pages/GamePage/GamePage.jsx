@@ -4,10 +4,7 @@ import './GamePage.css'
 import { useLibrary } from '../../context/LibraryContext'
 
 export default function GamePage() {
-    const { played } = useLibrary()
-    const { setPlayed } = useLibrary()
-    const { wishlist } = useLibrary()
-    const { setWishlist } = useLibrary()
+    const { played, wishlist, togglePlayed, toggleWishlist } = useLibrary()
     const { id } = useParams()
     const game = gamesArray.find(item => item.id === parseInt(id, 10))
     if (!game) {
@@ -22,26 +19,10 @@ export default function GamePage() {
     const isPlayed = played.includes(game.id)
     const isWishlisted = wishlist.includes(game.id)
 
-    const togglePlayed = () => {
-        if (isPlayed) {
-            setPlayed(played.filter(id => id !== game.id))
-        } else {
-            setPlayed([...played, game.id])
-        }
-    }
-
-    const toggleWishlist = () => {
-        if (isWishlisted) {
-            setWishlist(wishlist.filter(id => id !== game.id))
-        } else {
-            setWishlist([...wishlist, game.id])
-        }
-    }
-
     return (
         <section className='game-page'>
             <img
-                className="game-card__cover"
+                className="game-page__cover"
                 src={game.image}
                 alt={game.title}
             />
@@ -51,11 +32,11 @@ export default function GamePage() {
             <p>{game.description}</p>
 
             <div className='game-page__actions'>
-                <button onClick={togglePlayed}>
+                <button onClick={() => togglePlayed(game.id)}>
                     {isPlayed ? 'Пройдено' : 'Отметить пройденной'}
                 </button>
 
-                <button onClick={toggleWishlist}>
+                <button onClick={() => toggleWishlist(game.id)}>
                     {isWishlisted ? 'В списке желаемого' : 'Хочу пройти'}
                 </button>
             </div>
