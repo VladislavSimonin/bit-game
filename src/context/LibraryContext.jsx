@@ -16,7 +16,7 @@ export function LibraryProvider({ children }) {
     }
 
     const toggleWishlist = (gameId) => {
-        setWishlist(prev =Wishlist> 
+        setWishlist(prev => 
             prev.includes(gameId)
             ? prev.filter(id => id !== gameId) 
             : [...prev, gameId]

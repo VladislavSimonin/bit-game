@@ -8,13 +8,17 @@ export default function AlreadyPlayed() {
     const { usePlayed } = useLibrary()
     const playedGames = gamesArray.filter(game => played.includes(game.id))
     return (
-        <section className='played-page'>
-            <h1>Пройденные игры</h1>
+        <section className='library-page library-page--played'>
+            <div className='library-page__head'>
+               <h1>Пройденные игры</h1> 
+                <span className='library-page__count'>Игр в списке: {playedGames.length}</span>
+            </div>
+            
             {playedGames.length === 0 ? (
-                <>
-                    <p>Пока пусто. Добавьте игры на странице игры.</p>
-                    <Link to='/'>В каталог</Link>
-                </>
+                <div className='library-empty'>
+                    <p>Пока пусто.</p>
+                    <Link to='/'>Перейти каталог</Link>
+                </div>
                 ) : (
                     <section className='games-grid'>
                         {playedGames.map(game => (
