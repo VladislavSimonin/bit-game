@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom'
 import GameCard from '../../components/GameCard/GameCard'
 import { gamesArray } from '../../data/Games'
+import { useLibrary } from '../../context/LibraryContext'
 
-export default function AlreadyPlayed({ played = [] }) {
+export default function AlreadyPlayed() {
+    const { played } = useLibrary()
+    const { usePlayed } = useLibrary()
     const playedGames = gamesArray.filter(game => played.includes(game.id))
     return (
         <section className='played-page'>

@@ -1,9 +1,13 @@
 import { useParams, Link } from 'react-router-dom'
 import { gamesArray } from '../../data/Games'
 import './GamePage.css'
+import { useLibrary } from '../../context/LibraryContext'
 
-export default function GamePage({ played, setPlayed, wishlist, setWishlist }) {
-
+export default function GamePage() {
+    const { played } = useLibrary()
+    const { setPlayed } = useLibrary()
+    const { wishlist } = useLibrary()
+    const { setWishlist } = useLibrary()
     const { id } = useParams()
     const game = gamesArray.find(item => item.id === parseInt(id, 10))
     if (!game) {
@@ -17,7 +21,7 @@ export default function GamePage({ played, setPlayed, wishlist, setWishlist }) {
 
     const isPlayed = played.includes(game.id)
     const isWishlisted = wishlist.includes(game.id)
-    
+
     const togglePlayed = () => {
         if (isPlayed) {
             setPlayed(played.filter(id => id !== game.id))
@@ -36,14 +40,14 @@ export default function GamePage({ played, setPlayed, wishlist, setWishlist }) {
 
     return (
         <section className='game-page'>
-            <img 
+            <img
                 className="game-card__cover"
                 src={game.image}
                 alt={game.title}
             />
             <h1>{game.title}</h1>
-            <p>{game.genre}</p> 
-            <p>{game.year}</p> 
+            <p>{game.genre}</p>
+            <p>{game.year}</p>
             <p>{game.description}</p>
 
             <div className='game-page__actions'>
@@ -57,7 +61,7 @@ export default function GamePage({ played, setPlayed, wishlist, setWishlist }) {
             </div>
         </section>
     )
-    
+
 }
 
 

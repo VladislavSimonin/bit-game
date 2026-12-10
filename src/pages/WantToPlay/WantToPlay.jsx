@@ -1,7 +1,11 @@
 import GameCard from '../../components/GameCard/GameCard'
+import { useLibrary } from '../../context/LibraryContext'
 import { gamesArray } from '../../data/Games'
 
-export default function WantToPlay({ wishlist = [] }) {
+export default function WantToPlay() {
+    const { wishlist } = useLibrary()
+    const { setWishlist } = useLibrary()
+
     const wishlistedGames = gamesArray.filter(game => wishlist.includes(game.id))
 
     return (
